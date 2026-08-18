@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyShield</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <h2>StudyShield</h2>
+                    <p>Study smarter.</p>
+                </div>
+            </div>
+
+            <nav>
+                <button class="nav-item active" onclick="showPage('dashboard')">
+                    🏠 Dashboard
+                </button>
+
+                <button class="nav-item" onclick="showPage('subjects')">
+                    📚 Subjects
+                </button>
+
+                <button class="nav-item" onclick="showPage('planner')">
+                    🗓️ Smart Planner
+                </button>
+
+                <button class="nav-item" onclick="showPage('assistant')">
+                    ✨ AI Assistant
+                </button>
+                <button class="nav-item" onclick="showPage('progress')">Progress
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="tip">
+                    <span>💡</span>
+                    <p>
+                        Small progress every day
+                        adds up to big results.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active-page">
+
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">MONDAY, AUGUST 17</p>
+                        <h1>Good evening 👋</h1>
+                        <p class="subtitle">
+                            Here's what deserves your attention today.
+                        </p>
+                    </div>
+
+                    <div class="profile">
+                        <div class="avatar">S</div>
+                    </div>
+                </header>
+
+
+                <!-- STATS -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">🔥</div>
+                        <div>
+                            <p>Study streak</p>
+                            <h3>7 days</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">⏱️</div>
+                        <div>
+                            <p>Today's target</p>
+                            <h3>2h 30m</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <div>
+                            <p>Completed</p>
+                            <h3 id="completedCount">0 / 3</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- FOCUS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Today's Focus</h2>
+                        <p>Prioritized using urgency + weakness + importance.</p>
+                    </div>
+                </div>
+
+
+                <div class="focus-grid">
+
+                    <div class="focus-card high">
+
+                        <div class="priority">
+                            <span class="dot red"></span>
+                            HIGH PRIORITY
+                        </div>
+
+                        <h3>Chemical Equilibrium</h3>
+
+                        <p class="reason">
+                            Exam soon • Confidence 2/5
+                        </p>
+
+                        <div class="progress-row">
+                            <div class="progress">
+                                <div class="progress-fill" style="width:40%"></div>
+                            </div>
+                            <span>40%</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <span>⏱ 45 min</span>
+
+                            <button
+                                class="start-btn"
+                                onclick="completeTask(this)">
+                                Start
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="focus-card medium">
+
+                        <div class="priority">
+                            <span class="dot yellow"></span>
+                            MEDIUM PRIORITY
+                        </div>
+
+                        <h3>Electrochemistry</h3>
+
+                        <p class="reason">
+                            Exam in 8 days • Confidence 3/5
+                        </p>
+
+                        <div class="progress-row">
+                            <div class="progress">
+                                <div class="progress-fill" style="width:60%"></div>
+                            </div>
+                            <span>60%</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <span>⏱ 35 min</span>
+
+                            <button
+                                class="start-btn"
+                                onclick="completeTask(this)">
+                                Start
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="focus-card low">
+
+                        <div class="priority">
+                            <span class="dot green-dot"></span>
+                            LOW PRIORITY
+                        </div>
+
+                        <h3>Maths Revision</h3>
+
+                        <p class="reason">
+                            Exam in 12 days • Confidence 4/5
+                        </p>
+
+                        <div class="progress-row">
+                            <div class="progress">
+                                <div class="progress-fill" style="width:80%"></div>
+                            </div>
+                            <span>80%</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <span>⏱ 25 min</span>
+
+                            <button
+                                class="start-btn"
+                                onclick="completeTask(this)">
+                                Start
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT OVERVIEW -->
+                <div class="section-heading subject-heading">
+                    <div>
+                        <h2>Subject Overview</h2>
+                        <p>Your current confidence levels.</p>
+                    </div>
+
+                    <button class="text-btn" onclick="showPage('subjects')">
+                        View all →
+                    </button>
+                </div>
+
+
+                <div class="subject-grid">
+
+                    <div class="subject-card">
+                        <div class="subject-top">
+                            <span>⚛️</span>
+                            <strong>Physics</strong>
+                        </div>
+
+                        <div class="big-number">72%</div>
+
+                        <div class="progress">
+                            <div class="progress-fill" style="width:72%"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="subject-card">
+                        <div class="subject-top">
+                            <span>🧪</span>
+                            <strong>Chemistry</strong>
+                        </div>
+
+                        <div class="big-number">54%</div>
+
+                        <div class="progress">
+                            <div class="progress-fill" style="width:54%"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="subject-card">
+                        <div class="subject-top">
+                            <span>📐</span>
+                            <strong>Mathematics</strong>
+                        </div>
+
+                        <div class="big-number">81%</div>
+
+                        <div class="progress">
+                            <div class="progress-fill" style="width:81%"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBJECTS -->
+            <section id="subjects" class="page">
+
+                <header class="page-header">
+                    <p class="eyebrow">YOUR LEARNING</p>
+                    <h1>Subjects</h1>
+                    <p class="subtitle">
+                        Track how confident you feel in each subject.
+                    </p>
+                </header>
+
+
+                <div class="add-subject-box">
+                    <h2>Add a subject</h2>
+                    <div class="subject-form">
+                        <input
+                        id="subjectName"
+                        type="text"
+                        placeholder="Subject name">
+                        <input id="topicName"
+                        type="text"
+                        placeholder="Topic/chapter">
+                        <select id="confidence">
+                            <option value="1">Confidence:1/5</option>
+                            <option value="2">confidence:2/5</option>
+                            <option value="3">confidence:3/5</option>
+                            <option value="4">confidence:4/5
+                            </option>
+                            <option value="5">confidence:5/5</option>
+                        </select>
+                        <select id="importance">
+                            <option value="1">1-low</option>
+                            <option value="2">2</option>
+                            <option value="3">3-medium</option>
+                            <option value="4">4</option>
+                            <option value="5">5-very important</option>
+                        </select>
+                        <input
+                        id="examDays"
+                        type="number"
+                        min="1"
+                        placeholder="Days untill exam">
+                        <button
+                        class="generate-btn"
+                        onclick="addSubject()">+add subject </button>
+                    </div>
+                    </div>
+
+                    <div class="ssection-heading subject-heading">
+                        <div>
+                            <h2>Your subjects</h2>
+                            <p>Studysheild automatically prioritizes them</p>
+                        </div>
+                    </div>
+                    <div id="userSubjects" class="subject-large-grid">
+                        <p> no subjects added</p>
+                    </div>
+            </section>
+
+
+            <!-- PLANNER -->
+            <section id="planner" class="page">
+
+                <header class="page-header">
+    <p class="eyebrow">YOUR PERFORMANCE</p>
+    <h1>Dashboard</h1>
+    <p class="subtitle">
+        See how your preparation is improving over time.
+    </p>
+</header>
+
+<!-- TODAY'S FOCUS -->
+<div class="focus-section">
+    <h2>Today's Focus</h2>
+    <p class="subtitle">Prioritized using urgency + weakness + importance.</p>
+
+    <div class="focus-grid">
+
+        <div class="focus-card high">
+            <span class="priority">HIGH PRIORITY</span>
+            <h3>Chemical Equilibrium</h3>
+            <p>Exam soon • Confidence 2/5</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+
+            <div class="focus-bottom">
+                <span>45 min</span>
+                <button onclick="startStudy('Chemical Equilibrium')">
+                    Start
+                </button>
+            </div>
+        </div>
+
+        <div class="focus-card medium">
+            <span class="priority">MEDIUM PRIORITY</span>
+            <h3>Electrochemistry</h3>
+            <p>Exam in 8 days • Confidence 3/5</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+
+            <div class="focus-bottom">
+                <span>35 min</span>
+                <button onclick="startStudy('Electrochemistry')">
+                    Start
+                </button>
+            </div>
+        </div>
+
+        <div class="focus-card low">
+            <span class="priority">LOW PRIORITY</span>
+            <h3>Maths Revision</h3>
+            <p>Exam in 12 days • Confidence 4/5</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+
+            <div class="focus-bottom">
+                <span>25 min</span>
+                <button onclick="startStudy('Maths Revision')">
+                    Start
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- SUBJECT OVERVIEW -->
+<div class="subject-overview">
+
+    <div class="section-heading">
+        <div>
+            <h2>Subject Overview</h2>
+            <p class="subtitle">Your current confidence levels.</p>
+        </div>
+    </div>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+            <span>⚛️ Physics</span>
+            <h2>72%</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:72%;"></div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <span>🧪 Chemistry</span>
+            <h2>54%</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:54%;"></div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <span>📐 Mathematics</span>
+            <h2>81%</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:81%;"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<!-- PLANNER CONTENT -->
+
+<div class="planner-card">
+
+    <h2>Study Planner</h2>
+    <p>Plan your study session and stay on track.</p>
+
+    <div class="planner-form">
+
+        <label for="studySubject">Subject</label>
+
+        <select id="studySubject">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+        </select>
+
+
+        <label for="studyDuration">Study duration</label>
+
+        <select id="studyDuration">
+            <option value="25">25 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">60 minutes</option>
+            <option value="90">90 minutes</option>
+        </select>
+
+
+        <button onclick="studyStart()">
+            Start Studying
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="planner-card">
+
+    <h2>Today's Plan</h2>
+
+    <div id="todayPlan">
+        <p>No study sessions planned yet.</p>
+    </div>
+
+</div>
+                </section>
+                  <!--progress-->
+                <section id="progress" class="page">
+                    <header class="page-header">
+                        <p class="eyebrow">YOUR PERFORMANCE</p>
+                        <h1>Dashboard</h1>
+                        <p class="subtitle">
+                            see  how your preperation is improving overtime
+                        </p>
+                    </header>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span>books</span>
+                        <p>total Subjects</p>
+                        <h2 id="totalsubjects">0%</h2>
+                    </div>
+                    <div class="progress-stat">
+                    <span>goal</span>
+                    <p>average confidence</p>
+                    <h2 id="average confidence">0%</h2>
+                    </div>
+                    <div class="progress-stat">
+                        <span>keep going</span>
+                        <h2 id="progressCompleted">0</h2>
+                    </div>
+                    <div class="progress-panel">
+                        <h2>subject progress</h2>
+                        <div id="progressSubjects"></div>
+                    </div>
+                    <div class="progress-panel">
+                        <h2> What needs attention?</h2>
+                        <div id="weakestSubject">add to see your Subjects</div>
+                    </div>
+            </section>
+
+
+            <!-- AI ASSISTANT -->
+            <section id="assistant" class="page">
+
+                <header class="page-header">
+                    <p class="eyebrow">AI STUDY ASSISTANT</p>
+                    <h1>StudyShield AI ✨</h1>
+                    <p class="subtitle">
+                        Get a study plan based on your situation.
+                    </p>
+                </header>
+
+
+                <div class="chat-container">
+
+                    <div class="chat-messages" id="chatMessages">
+
+                        <div class="message ai">
+                            👋 Hi! Tell me what you need help studying,
+                            how much time you have, and what you're struggling
+                            with.
+                        </div>
+
+                    </div>
+
+
+                    <div class="suggestions">
+
+                        <button onclick="askSuggestion('I have 2 hours and I am weak in Chemistry')">
+                            🧪 Weak in Chemistry
+                        </button>
+
+                        <button onclick="askSuggestion('I have an exam tomorrow')">
+                            🔥 Exam tomorrow
+                        </button>
+
+                        <button onclick="askSuggestion('I have only 1 hour')">
+                            ⏱️ Only 1 hour
+                        </button>
+
+                    </div>
+
+
+                    <div class="chat-input">
+
+                        <input
+                            id="userMessage"
+                            type="text"
+                            placeholder="Tell me what you need help with..."
+                            onkeydown="handleEnter(event)"
+                        >
+
+                        <button onclick="sendMessage()">
+                            Send
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
